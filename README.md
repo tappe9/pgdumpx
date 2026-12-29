@@ -3,12 +3,13 @@
 [![crates.io](https://img.shields.io/crates/v/pgdumpx.svg)](https://crates.io/crates/pgdumpx)
 [![docs.rs](https://docs.rs/pgdumpx/badge.svg)](https://docs.rs/pgdumpx/0.2.0/pgdumpx/)
 [![CI](https://github.com/tappe9/pgdumpx/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tappe9/pgdumpx/actions/workflows/ci.yml)
-[![MSRV](https://img.shields.io/badge/MSRV-1.85.0-blue.svg)](https://www.rust-lang.org/)
+[![MSRV](https://img.shields.io/badge/MSRV-1.87.0-blue.svg)](https://www.rust-lang.org/)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
 
 **A bounded, byte-oriented row scanner for PostgreSQL custom-format dumps.**
 
 > `pgdumpx 0.2.0` is published on crates.io as both a reusable Rust library and an installable CLI package.
+> Current source updates the Zstandard decoder for [RUSTSEC-2026-0344](https://rustsec.org/advisories/RUSTSEC-2026-0344.html) and requires Rust 1.87.0. Published 0.2.0 is unchanged; avoid using it to decode untrusted Zstandard archives until a fixed package is published.
 
 pgdumpx is a read-only Rust library and CLI for inspecting PostgreSQL custom-format (`pg_dump -Fc`) archives without restoring them into a database.
 

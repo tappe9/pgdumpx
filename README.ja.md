@@ -3,12 +3,13 @@
 [![crates.io](https://img.shields.io/crates/v/pgdumpx.svg)](https://crates.io/crates/pgdumpx)
 [![docs.rs](https://docs.rs/pgdumpx/badge.svg)](https://docs.rs/pgdumpx/0.2.0/pgdumpx/)
 [![CI](https://github.com/tappe9/pgdumpx/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tappe9/pgdumpx/actions/workflows/ci.yml)
-[![MSRV](https://img.shields.io/badge/MSRV-1.85.0-blue.svg)](https://www.rust-lang.org/)
+[![MSRV](https://img.shields.io/badge/MSRV-1.87.0-blue.svg)](https://www.rust-lang.org/)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
 
 **PostgreSQL Custom Formatをrestoreせず、byte-orientedなrowとして安全にscanするRustライブラリ / CLI。**
 
 > `pgdumpx 0.2.0`はcrates.ioで公開済みです。再利用可能なRustライブラリと、install可能なCLI packageの両方を提供します。
+> 現在のソースは[RUSTSEC-2026-0344](https://rustsec.org/advisories/RUSTSEC-2026-0344.html)に対応してZstandardデコーダーを更新し、Rust 1.87.0以上を必要とします。公開済みの0.2.0は未修正です。修正版が公開されるまで、0.2.0で信頼できないZstandard圧縮アーカイブを展開しないでください。
 
 pgdumpxは、PostgreSQL Custom Format (`pg_dump -Fc`) archiveを、データベースへrestoreせずに検査するread-onlyのRustライブラリ / CLIです。
 

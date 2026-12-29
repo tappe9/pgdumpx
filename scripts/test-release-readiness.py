@@ -221,6 +221,35 @@ def verify_lockfile(errors: list[str]) -> None:
         )
 
 
+def verify_zstd_security_dependency(errors: list[str]) -> None:
+    # RUSTSEC-2026-0344: the first fixed ruzstd release requires Rust 1.87.
+    workspace = load_toml(ROOT / "Cargo.toml")
+    library = load_toml(ROOT / "crates" / "pgdumpx" / "Cargo.toml")
+    lockfile = load_toml(ROOT / "Cargo.lock")
+    require_equal(
+        errors,
+        "workspace.package.rust-version",
+        workspace["workspace"]["package"]["rust-version"],
+        "1.87.0",
+    )
+    require_equal(
+        errors,
+        "pgdumpx ruzstd security pin",
+        library["dependencies"]["ruzstd"]["version"],
+        "=0.9.1",
+    )
+    require_equal(
+        errors,
+        "Cargo.lock ruzstd security version",
+        [
+            package["version"]
+            for package in lockfile["package"]
+            if package["name"] == "ruzstd"
+        ],
+        ["0.9.1"],
+    )
+
+
 def verify_release_documents(errors: list[str]) -> None:
     require_snippets(
         errors,
@@ -291,6 +320,7 @@ def main() -> int:
         verify_manifest_metadata(errors)
         verify_cargo_binary_targets(errors)
         verify_lockfile(errors)
+        verify_zstd_security_dependency(errors)
         verify_release_documents(errors)
         verify_packaging_script(errors)
     except (json.JSONDecodeError, OSError, subprocess.SubprocessError, tomllib.TOMLDecodeError) as error:

@@ -1,6 +1,6 @@
 # Fuzzing pgdumpx
 
-pgdumpx uses `cargo-fuzz`/libFuzzer to exercise untrusted archive, framing, COPY, and resource-accounting boundaries through the same production APIs used by callers. The fuzz package is intentionally outside the stable workspace so normal builds and the Rust 1.85.0 MSRV do not acquire a nightly or libFuzzer dependency.
+pgdumpx uses `cargo-fuzz`/libFuzzer to exercise untrusted archive, framing, COPY, and resource-accounting boundaries through the same production APIs used by callers. The fuzz package is intentionally outside the stable workspace so normal builds and the Rust 1.87.0 MSRV do not acquire a nightly or libFuzzer dependency.
 
 ## Prerequisites
 

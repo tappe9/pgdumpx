@@ -31,7 +31,7 @@ Both crates.io versions remain non-yanked. Published versions are immutable; thi
 
 Both packages use the same version for the initial release train. The CLI retains a path dependency for workspace development and a matching `0.2.0` version requirement for published packages.
 
-For a future release, replace the version, tag, release-notes path, and changelog range consistently before executing these steps.
+For a future release, replace the version, tag, release-notes path, and changelog range consistently before executing these steps. The unreleased Zstandard security fix and Rust 1.87.0 MSRV are not yet published; prepare a new patch version of both packages before publishing.
 
 ## Preconditions
 
@@ -60,7 +60,7 @@ cargo fmt --check
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-features
 RUSTDOCFLAGS="-D warnings" cargo doc --workspace --all-features --no-deps
-cargo +1.85.0 check --workspace --all-targets --all-features
+cargo +1.87.0 check --workspace --all-targets --all-features
 python3 scripts/verify-release-packaging.py
 ```
 

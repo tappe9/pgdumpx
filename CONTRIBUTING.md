@@ -110,7 +110,7 @@ Avoid mixing unrelated refactors with format-semantic changes.
 
 ## Validation
 
-The workspace uses Rust 2024 edition. `rust-toolchain.toml` selects the current stable toolchain with `rustfmt` and `clippy`; the minimum supported Rust version is 1.85.0.
+The workspace uses Rust 2024 edition. `rust-toolchain.toml` selects the current stable toolchain with `rustfmt` and `clippy`; the minimum supported Rust version is 1.87.0.
 
 Run the same baseline quality gates used by CI before opening a pull request:
 
@@ -122,7 +122,7 @@ python3 scripts/test-release-readiness.py
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-features
 RUSTDOCFLAGS="-D warnings" cargo doc --workspace --all-features --no-deps
-cargo +1.85.0 check --workspace --all-targets --all-features
+cargo +1.87.0 check --workspace --all-targets --all-features
 python3 scripts/verify-release-packaging.py
 ```
 
