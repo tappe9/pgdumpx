@@ -1,6 +1,13 @@
 # Changelog
 
-This changelog records user-visible behavior, compatibility boundaries, and release-engineering changes for published versions of `pgdumpx`.
+This changelog records user-visible behavior, compatibility boundaries, and release-engineering changes for published versions of `pgdumpx` and unreleased changes.
+
+## [Unreleased]
+
+### Security and compatibility
+
+- Update the Zstandard decoder to `ruzstd` 0.9.1 to address [RUSTSEC-2026-0344](https://rustsec.org/advisories/RUSTSEC-2026-0344.html).
+- Raise the workspace minimum supported Rust version to 1.87.0, required by the corrected decoder. The default Zstandard feature, other compression backends, public APIs, CLI contracts, and resource limits are unchanged.
 
 ## [0.2.0]
 

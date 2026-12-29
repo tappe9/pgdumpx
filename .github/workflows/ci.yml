@@ -219,7 +219,7 @@ jobs:
         run: bash scripts/check-compatibility-differential.sh
 
   msrv:
-    name: MSRV (Rust 1.85.0)
+    name: MSRV (Rust 1.87.0)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -228,10 +228,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Rust 1.85.0
+      - name: Install Rust 1.87.0
         uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772
         with:
-          toolchain: 1.85.0
+          toolchain: 1.87.0
 
       - name: Check workspace
-        run: cargo +1.85.0 check --workspace --all-targets --all-features
+        run: cargo +1.87.0 check --workspace --all-targets --all-features

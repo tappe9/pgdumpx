@@ -6,7 +6,7 @@ The repository separates platform coverage from library feature coverage so each
 
 The `quality` job runs on Linux and verifies formatting, documentation links, the advisory-policy contract, the scheduled-fuzz orchestration contract, the workflow-execution policy contract, workspace-wide warning-denying Clippy, all-feature workspace tests, and warning-denying rustdoc generation.
 
-The `msrv` job checks every workspace target with Rust 1.85.0 and all features enabled.
+The `msrv` job checks every workspace target with Rust 1.87.0 and all features enabled.
 
 ## Workflow execution policy
 

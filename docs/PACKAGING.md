@@ -32,7 +32,7 @@ The workspace publishes two crates in dependency order:
 - `pgdumpx 0.2.0` — the reusable library;
 - `pgdumpx-cli 0.2.0` — the package that installs one executable named `pgdumpx`.
 
-Both packages inherit edition 2024, Rust 1.85.0, the `MIT OR Apache-2.0` license expression, repository, homepage, and root README metadata. Each package declares crates.io discovery metadata and is restricted to the `crates-io` registry. The CLI disables automatic binary discovery so `src/main.rs` remains an internal implementation module rather than a second published executable. Its library dependency is:
+Both packages inherit edition 2024, Rust 1.87.0 in current source (published 0.2.0 used Rust 1.85.0), the `MIT OR Apache-2.0` license expression, repository, homepage, and root README metadata. Each package declares crates.io discovery metadata and is restricted to the `crates-io` registry. The CLI disables automatic binary discovery so `src/main.rs` remains an internal implementation module rather than a second published executable. Its library dependency is:
 
 ```toml
 pgdumpx = { path = "../pgdumpx", version = "0.2.0", default-features = false }
@@ -55,7 +55,7 @@ The default CLI supports the four verified archive compression modes:
 | none | archive framing and streaming path | always available | none |
 | gzip | `flate2` with `rust_backend` | always available | no system zlib requirement |
 | LZ4 | `lz4_flex` frame decoder | CLI default feature `lz4`; library optional feature | no accepted Cargo `links` dependency |
-| Zstandard | `ruzstd 0.8.1` | CLI default feature `zstd`; library optional feature | no accepted Cargo `links` dependency |
+| Zstandard | `ruzstd 0.9.1` (current source) | CLI default feature `zstd`; library optional feature | no accepted Cargo `links` dependency |
 
 The library remains coherent with default features, no optional compression, LZ4 only, and Zstandard only. Disabled optional backends remain recognizable in metadata and return the typed unsupported-compression error when entry decoding is requested.
 

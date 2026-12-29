@@ -166,9 +166,9 @@ def verify_project_metadata(metadata: dict) -> None:
                 raise AuditError(f"{name}: metadata {key}={actual!r}, expected {expected!r}")
         if not package.get("readme"):
             raise AuditError(f"{name}: package readme metadata is missing")
-        if package.get("rust_version") != "1.85.0":
+        if package.get("rust_version") != "1.87.0":
             raise AuditError(
-                f"{name}: rust-version={package.get('rust_version')!r}, expected '1.85.0'"
+                f"{name}: rust-version={package.get('rust_version')!r}, expected '1.87.0'"
             )
         if package.get("publish") != ["crates-io"]:
             raise AuditError(
