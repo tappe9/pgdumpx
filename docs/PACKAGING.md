@@ -2,7 +2,7 @@
 
 Status: **0.2.0 published on crates.io**
 
-This document records the package, dependency, staged-verification, and publication boundary for the first public release.
+This document preserves the first published release record and describes the 0.2.1 source package, dependency, and staged-verification boundary. Source preparation alone does not publish a new version.
 
 ## Published 0.2.0 record
 
@@ -29,13 +29,13 @@ The matching source release is [`v0.2.0`](https://github.com/tappe9/pgdumpx/rele
 
 The workspace publishes two crates in dependency order:
 
-- `pgdumpx 0.2.0` — the reusable library;
-- `pgdumpx-cli 0.2.0` — the package that installs one executable named `pgdumpx`.
+- `pgdumpx 0.2.1` — the reusable library;
+- `pgdumpx-cli 0.2.1` — the package that installs one executable named `pgdumpx`.
 
 Both packages inherit edition 2024, Rust 1.87.0 in current source (published 0.2.0 used Rust 1.85.0), the `MIT OR Apache-2.0` license expression, repository, homepage, and root README metadata. Each package declares crates.io discovery metadata and is restricted to the `crates-io` registry. The CLI disables automatic binary discovery so `src/main.rs` remains an internal implementation module rather than a second published executable. Its library dependency is:
 
 ```toml
-pgdumpx = { path = "../pgdumpx", version = "0.2.0", default-features = false }
+pgdumpx = { path = "../pgdumpx", version = "0.2.1", default-features = false }
 ```
 
 Cargo uses the path while developing in the workspace and the matching version requirement in the published package.

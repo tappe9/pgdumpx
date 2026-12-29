@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the durable package and publication contract for pgdumpx 0.2.0."""
+"""Verify the durable package and publication contract for pgdumpx 0.2.1."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 REPOSITORY = "https://github.com/tappe9/pgdumpx"
 
 
@@ -256,6 +256,9 @@ def verify_release_documents(errors: list[str]) -> None:
         "CHANGELOG.md",
         [
             "# Changelog",
+            "## [0.2.1]",
+            "RUSTSEC-2026-0344",
+            "1.87.0",
             "## [0.2.0]",
             "first public release",
         ],
@@ -267,12 +270,13 @@ def verify_release_documents(errors: list[str]) -> None:
             "pgdumpx 0.2.0",
             "cargo publish --dry-run -p pgdumpx --locked",
             "cargo publish -p pgdumpx --locked",
-            "cargo info pgdumpx@0.2.0",
+            "cargo info pgdumpx@0.2.1",
             "cargo publish --dry-run -p pgdumpx-cli --locked",
             "cargo publish -p pgdumpx-cli --locked",
-            "cargo info pgdumpx-cli@0.2.0",
-            "git tag -a v0.2.0",
-            "gh release create v0.2.0",
+            "cargo info pgdumpx-cli@0.2.1",
+            "git tag -a v0.2.1",
+            "gh release create v0.2.1",
+            "docs/release-notes/0.2.1.md",
             "Do not create the tag or GitHub Release until both package versions",
             "If the library publishes but the CLI fails",
         ],
@@ -281,11 +285,22 @@ def verify_release_documents(errors: list[str]) -> None:
         errors,
         "docs/PACKAGING.md",
         [
-            "0.2.0",
+            "0.2.1",
             "cargo package --workspace --locked",
             "cargo publish --dry-run -p pgdumpx --locked",
             "pgdumpx-cli",
             "one executable named `pgdumpx`",
+        ],
+    )
+    require_snippets(
+        errors,
+        "docs/release-notes/0.2.1.md",
+        [
+            "# pgdumpx 0.2.1",
+            "RUSTSEC-2026-0344",
+            "ruzstd",
+            "1.87.0",
+            "cargo install pgdumpx-cli --version 0.2.1 --locked",
         ],
     )
     require_snippets(
@@ -305,7 +320,7 @@ def verify_packaging_script(errors: list[str]) -> None:
         errors,
         "scripts/verify-release-packaging.py",
         [
-            'VERSION = "0.2.0"',
+            'VERSION = "0.2.1"',
             'run("cargo", "publish", "--dry-run", "-p", "pgdumpx", "--locked")',
             '"cargo",\n        "test",\n        "-p",\n        "pgdumpx-cli",',
             '"cargo",\n            "install",\n            "--path",\n            "crates/pgdumpx-cli",',

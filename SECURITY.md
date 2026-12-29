@@ -14,6 +14,8 @@ Security fixes target the latest published 0.2.x release and the current `main` 
 
 Registry history is available at <https://crates.io/crates/pgdumpx>, and source releases are available at <https://github.com/tappe9/pgdumpx/releases>. A published release is the stable package source for users; `main` may contain unreleased changes and should be identified by exact commit when reporting or testing an issue.
 
+The 0.2.1 source fixes [RUSTSEC-2026-0344](https://rustsec.org/advisories/RUSTSEC-2026-0344.html) by updating the Zstandard decoder to `ruzstd` 0.9.1. The corrected source requires Rust 1.87.0 or newer. Published 0.2.0 remains affected; do not use it to decode untrusted Zstandard archives. Upgrade to 0.2.1 once the matching packages are available, or use the corrected source.
+
 ## Reporting a vulnerability
 
 Please do not include exploit details or proof-of-concept payloads in a public issue when the problem could affect users.
