@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify pgdumpx 0.2.0 package contents and publication boundaries."""
+"""Verify pgdumpx 0.2.1 package contents and publication boundaries."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 REPOSITORY = "https://github.com/tappe9/pgdumpx"
 MAX_PACKAGE_BYTES = 10_000_000
 PROJECT_PACKAGES = {"pgdumpx", "pgdumpx-cli"}
@@ -184,10 +184,10 @@ def verify_project_metadata(metadata: dict) -> None:
     if len(dependencies) != 1:
         raise AuditError("pgdumpx-cli: expected one normal pgdumpx dependency")
     dependency = dependencies[0]
-    if dependency.get("req") != "^0.2.0":
+    if dependency.get("req") != f"^{VERSION}":
         raise AuditError(
             f"pgdumpx-cli: pgdumpx version requirement={dependency.get('req')!r}, "
-            "expected '^0.2.0'"
+            f"expected '^{VERSION}'"
         )
     if not dependency.get("path"):
         raise AuditError("pgdumpx-cli: pgdumpx workspace dependency must retain its path")

@@ -16,7 +16,7 @@ fn version_reports_the_package_version_on_stdout() {
         "status: {:?}",
         output.status.code()
     );
-    assert_eq!(output.stdout, b"pgdumpx 0.2.0\n");
+    assert_eq!(output.stdout, b"pgdumpx 0.2.1\n");
     assert!(output.stderr.is_empty());
 }
 

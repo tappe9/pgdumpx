@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that public documentation matches the published pgdumpx 0.2.0 release."""
+"""Verify the historical release record and pgdumpx 0.2.1 source documentation."""
 
 from __future__ import annotations
 
@@ -18,7 +18,9 @@ REQUIRED_SNIPPETS = {
         "https://crates.io/crates/pgdumpx",
         "https://crates.io/crates/pgdumpx-cli",
         "https://docs.rs/pgdumpx/0.2.0/pgdumpx/",
-        "cargo install pgdumpx-cli --version 0.2.0 --locked",
+        "cargo install pgdumpx-cli --version 0.2.1 --locked",
+        "RUSTSEC-2026-0344",
+        "1.87.0",
         "`Archive::open_path`",
         "`TableSelector`",
         "`ExtractionPlan`",
@@ -34,7 +36,9 @@ REQUIRED_SNIPPETS = {
         "https://crates.io/crates/pgdumpx",
         "https://crates.io/crates/pgdumpx-cli",
         "https://docs.rs/pgdumpx/0.2.0/pgdumpx/",
-        "cargo install pgdumpx-cli --version 0.2.0 --locked",
+        "cargo install pgdumpx-cli --version 0.2.1 --locked",
+        "RUSTSEC-2026-0344",
+        "1.87.0",
         "`Archive::open_path`",
         "`TableSelector`",
         "`ExtractionPlan`",
@@ -138,6 +142,7 @@ FORBIDDEN_SNIPPETS = {
 
 ALIGNED_README_IDENTIFIERS = [
     "0.2.0",
+    "0.2.1",
     "pgdumpx-cli",
     "Archive::open_path",
     "TableSelector",
@@ -196,7 +201,7 @@ def main() -> int:
             print(f"  - {error}", file=sys.stderr)
         return 1
 
-    print("public documentation contract passed for published pgdumpx 0.2.0")
+    print("public documentation contract passed for pgdumpx 0.2.1 and historical 0.2.0")
     return 0
 
 

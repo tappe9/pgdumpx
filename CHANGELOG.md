@@ -2,7 +2,9 @@
 
 This changelog records user-visible behavior, compatibility boundaries, and release-engineering changes for published versions of `pgdumpx` and unreleased changes.
 
-## [Unreleased]
+## [0.2.1]
+
+This patch release contains the security fix below. Publication of the source version is tracked separately in [the release procedure](docs/RELEASING.md).
 
 ### Security and compatibility
 

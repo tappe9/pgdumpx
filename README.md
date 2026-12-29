@@ -1,7 +1,7 @@
 # pgdumpx
 
 [![crates.io](https://img.shields.io/crates/v/pgdumpx.svg)](https://crates.io/crates/pgdumpx)
-[![docs.rs](https://docs.rs/pgdumpx/badge.svg)](https://docs.rs/pgdumpx/0.2.0/pgdumpx/)
+[![docs.rs](https://docs.rs/pgdumpx/badge.svg)](https://docs.rs/pgdumpx/latest/pgdumpx/)
 [![CI](https://github.com/tappe9/pgdumpx/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tappe9/pgdumpx/actions/workflows/ci.yml)
 [![MSRV](https://img.shields.io/badge/MSRV-1.87.0-blue.svg)](https://www.rust-lang.org/)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
@@ -9,7 +9,7 @@
 **A bounded, byte-oriented row scanner for PostgreSQL custom-format dumps.**
 
 > `pgdumpx 0.2.0` is published on crates.io as both a reusable Rust library and an installable CLI package.
-> Current source updates the Zstandard decoder for [RUSTSEC-2026-0344](https://rustsec.org/advisories/RUSTSEC-2026-0344.html) and requires Rust 1.87.0. Published 0.2.0 is unchanged; avoid using it to decode untrusted Zstandard archives until a fixed package is published.
+> The 0.2.1 source updates the Zstandard decoder to `ruzstd` 0.9.1 for [RUSTSEC-2026-0344](https://rustsec.org/advisories/RUSTSEC-2026-0344.html) and requires Rust 1.87.0 or newer. Published 0.2.0 is unchanged; do not use it to decode untrusted Zstandard archives. Check the exact 0.2.1 registry versions before installing, or build the corrected source. See the [0.2.1 release notes](docs/release-notes/0.2.1.md).
 
 pgdumpx is a read-only Rust library and CLI for inspecting PostgreSQL custom-format (`pg_dump -Fc`) archives without restoring them into a database.
 
@@ -23,6 +23,8 @@ A representative use case is:
 
 ## Published artifacts
 
+The table below records the first published release (0.2.0). It does not establish that 0.2.1 has been published.
+
 | Artifact | Version | Purpose |
 | --- | --- | --- |
 | [`pgdumpx`](https://crates.io/crates/pgdumpx/0.2.0) | `0.2.0` | Reusable Rust library |
@@ -32,6 +34,7 @@ A representative use case is:
 
 ## Current development status
 
+- **v0.2.1 security update in source:** decoder fix and Rust 1.87.0 minimum; publication is staged separately.
 - **v0.2.0 published:** the library, CLI package, annotated source tag, GitHub Release, and API documentation are available from the links above.
 - **v0.1 foundation completed:** metadata inspection, four compression backends, bounded raw extraction, COPY row parsing, first-match search, limits, fuzz/benchmark/CI evidence, rustdoc, and packaging verification.
 - **v0.2 completed:** file-oriented opening, owned byte-oriented selectors, reusable extraction plans, deterministic sequential multi-table extraction, metadata filtering, and exact named-column equality helpers are implemented.
@@ -131,8 +134,11 @@ All row searches remain sequential scans. The helpers add reusable selection pol
 
 ### CLI from crates.io
 
+Confirm the corrected 0.2.1 package is available in crates.io before installing. If not, use the corrected source below; do not fall back to unpatched 0.2.0.
+
 ```bash
-cargo install pgdumpx-cli --version 0.2.0 --locked
+cargo info pgdumpx-cli@0.2.1
+cargo install pgdumpx-cli --version 0.2.1 --locked
 pgdumpx --version
 pgdumpx --help
 ```
@@ -141,21 +147,23 @@ The package name is `pgdumpx-cli`; the installed executable is named `pgdumpx`.
 
 ### Library from crates.io
 
+Once the 0.2.1 library is available in crates.io, use at least this version:
+
 ```toml
 [dependencies]
-pgdumpx = "0.2.0"
+pgdumpx = "0.2.1"
 ```
 
-Published API documentation is available on [docs.rs](https://docs.rs/pgdumpx/0.2.0/pgdumpx/). Registry metadata can also be inspected with:
+Published API documentation is available on [docs.rs](https://docs.rs/pgdumpx/latest/pgdumpx/). Confirm the exact corrected registry versions with:
 
 ```bash
-cargo info pgdumpx@0.2.0
-cargo info pgdumpx-cli@0.2.0
+cargo info pgdumpx@0.2.1
+cargo info pgdumpx-cli@0.2.1
 ```
 
 ### From source
 
-Use the source path to test the current `main` branch or local changes:
+Use the source path to build the corrected 0.2.1 source from `main` after it is merged, or from a checked-out 0.2.1 preparation branch. Rust 1.87.0 or newer is required.
 
 ```bash
 git clone https://github.com/tappe9/pgdumpx.git
@@ -212,7 +220,7 @@ The API keeps three resource concepts separate:
 
 `Limits::default()` is finite and compatibility-oriented, and `Archive::open_with_limits` accepts stricter caller-selected TOC/string/dependency/row/field bounds. `ScanLimits::default()` and `ScanLimits::unlimited()` leave both operation-level budgets unset. `max_rows = N` permits at most `N` complete rows to be yielded or evaluated, including a matching row. The decompressed-byte scan budget counts physical COPY bytes consumed by the parser—including field separators, row terminators, escape spellings, and the COPY terminator when consumed—not logical decoded field length or unread decoder/`BufRead` lookahead. A crossing row is not yielded or passed to the predicate, and exhaustion is returned as a typed resource error with limit and consumed-work context.
 
-See [Public API design](docs/API-DESIGN.md) and the [published crate documentation](https://docs.rs/pgdumpx/0.2.0/pgdumpx/) for the complete public contract.
+See [Public API design](docs/API-DESIGN.md) and the [published crate documentation](https://docs.rs/pgdumpx/latest/pgdumpx/) for the complete public contract.
 
 ## CLI
 

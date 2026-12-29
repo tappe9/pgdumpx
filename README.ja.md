@@ -1,7 +1,7 @@
 # pgdumpx
 
 [![crates.io](https://img.shields.io/crates/v/pgdumpx.svg)](https://crates.io/crates/pgdumpx)
-[![docs.rs](https://docs.rs/pgdumpx/badge.svg)](https://docs.rs/pgdumpx/0.2.0/pgdumpx/)
+[![docs.rs](https://docs.rs/pgdumpx/badge.svg)](https://docs.rs/pgdumpx/latest/pgdumpx/)
 [![CI](https://github.com/tappe9/pgdumpx/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tappe9/pgdumpx/actions/workflows/ci.yml)
 [![MSRV](https://img.shields.io/badge/MSRV-1.87.0-blue.svg)](https://www.rust-lang.org/)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
@@ -9,7 +9,7 @@
 **PostgreSQL Custom Formatをrestoreせず、byte-orientedなrowとして安全にscanするRustライブラリ / CLI。**
 
 > `pgdumpx 0.2.0`はcrates.ioで公開済みです。再利用可能なRustライブラリと、install可能なCLI packageの両方を提供します。
-> 現在のソースは[RUSTSEC-2026-0344](https://rustsec.org/advisories/RUSTSEC-2026-0344.html)に対応してZstandardデコーダーを更新し、Rust 1.87.0以上を必要とします。公開済みの0.2.0は未修正です。修正版が公開されるまで、0.2.0で信頼できないZstandard圧縮アーカイブを展開しないでください。
+> 0.2.1のソースでは[RUSTSEC-2026-0344](https://rustsec.org/advisories/RUSTSEC-2026-0344.html)に対応してZstandardデコーダーを`ruzstd` 0.9.1へ更新し、Rust 1.87.0以上を必要とします。公開済みの0.2.0は未修正です。0.2.0で信頼できないZstandard圧縮アーカイブを展開しないでください。0.2.1の公開を確認してからインストールするか、修正済みソースからビルドしてください。[0.2.1リリースノート](docs/release-notes/0.2.1.md)も参照してください。
 
 pgdumpxは、PostgreSQL Custom Format (`pg_dump -Fc`) archiveを、データベースへrestoreせずに検査するread-onlyのRustライブラリ / CLIです。
 
@@ -23,6 +23,8 @@ pgdumpxは、PostgreSQL Custom Format (`pg_dump -Fc`) archiveを、データベ�
 
 ## 公開成果物
 
+以下は初回公開版（0.2.0）の記録です。0.2.1の公開完了を示すものではありません。
+
 | 成果物 | Version | 用途 |
 | --- | --- | --- |
 | [`pgdumpx`](https://crates.io/crates/pgdumpx/0.2.0) | `0.2.0` | 再利用可能なRustライブラリ |
@@ -32,6 +34,7 @@ pgdumpxは、PostgreSQL Custom Format (`pg_dump -Fc`) archiveを、データベ�
 
 ## 現在の開発状況
 
+- **v0.2.1のセキュリティ修正をソースに反映:** デコーダーを修正し、最低Rustバージョンを1.87.0へ変更。公開は別工程で行います。
 - **v0.2.0公開完了:** library、CLI package、annotated source tag、GitHub Release、API documentationを上記リンクから利用できます。
 - **v0.1 foundation完了:** metadata inspection、4種類のcompression backend、bounded raw extraction、COPY row parsing、first-match search、各種limits、fuzz / benchmark / CI evidence、rustdoc、packaging verification。
 - **v0.2完了:** file-oriented opening、owned byte-oriented selector、reusable extraction plan、deterministicなsequential multi-table extraction、metadata filtering、exact named-column equality helperを実装済みです。
@@ -131,8 +134,11 @@ unsupported representationはCOPY textとして推測せず、row APIからtyped
 
 ### crates.ioからCLIをinstall
 
+修正版の0.2.1がcrates.ioで利用可能になったことを確認してからインストールしてください。未公開の場合は下記のソースからビルドし、未修正の0.2.0へ戻さないでください。
+
 ```bash
-cargo install pgdumpx-cli --version 0.2.0 --locked
+cargo info pgdumpx-cli@0.2.1
+cargo install pgdumpx-cli --version 0.2.1 --locked
 pgdumpx --version
 pgdumpx --help
 ```
@@ -141,21 +147,23 @@ package名は`pgdumpx-cli`、installされるexecutable名は`pgdumpx`です。
 
 ### crates.ioからlibraryを利用
 
+0.2.1のライブラリがcrates.ioで利用可能になったら、0.2.1以上を指定してください。
+
 ```toml
 [dependencies]
-pgdumpx = "0.2.0"
+pgdumpx = "0.2.1"
 ```
 
-公開済みAPI documentationは[docs.rs](https://docs.rs/pgdumpx/0.2.0/pgdumpx/)で確認できます。registry metadataは次のcommandでも確認できます。
+公開済みAPI documentationは[docs.rs](https://docs.rs/pgdumpx/latest/pgdumpx/)で確認できます。修正版が公開されているかは次のコマンドで確認してください。
 
 ```bash
-cargo info pgdumpx@0.2.0
-cargo info pgdumpx-cli@0.2.0
+cargo info pgdumpx@0.2.1
+cargo info pgdumpx-cli@0.2.1
 ```
 
 ### ソースから
 
-現在の`main`やlocal変更を試す場合はsource pathを利用します。
+修正済みの0.2.1ソースを`main`へのマージ後、または0.2.1準備ブランチでチェックアウトしてビルドできます。Rust 1.87.0以上が必要です。
 
 ```bash
 git clone https://github.com/tappe9/pgdumpx.git
@@ -212,7 +220,7 @@ APIでは次を別のlimitとして扱います。
 
 `Limits::default()`はfiniteなcompatibility-oriented defaultで、`Archive::open_with_limits`ではTOC / string / dependency / row / fieldへより厳しいlimitを指定できます。`ScanLimits::default()`と`ScanLimits::unlimited()`はoperation-levelの2つのoptional budgetを未設定にします。`max_rows = N`では、一致rowを含めて最大`N`件のcomplete rowだけをyield / evaluateできます。decompressed-byte budgetは、field separator、row terminator、escape spelling、消費したCOPY terminatorを含む、parserが消費した物理COPY byteを数えます。logical fieldのdecode後lengthや、decoder / `BufRead`が先読みした未消費byteは数えません。budgetをcrossするrowはyieldもpredicate評価もされず、limit / consumed-work contextを持つtyped resource errorを返します。
 
-詳細は[Public API design](docs/API-DESIGN.md)と[公開済みcrate documentation](https://docs.rs/pgdumpx/0.2.0/pgdumpx/)を参照してください。
+詳細は[Public API design](docs/API-DESIGN.md)と[公開済みcrate documentation](https://docs.rs/pgdumpx/latest/pgdumpx/)を参照してください。
 
 ## CLI
 

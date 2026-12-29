@@ -21,17 +21,17 @@ Both crates.io versions remain non-yanked. Published versions are immutable; thi
 
 | Item | Value |
 | --- | --- |
-| Library package | `pgdumpx 0.2.0` |
-| CLI package | `pgdumpx-cli 0.2.0` |
+| Library package | `pgdumpx 0.2.1` |
+| CLI package | `pgdumpx-cli 0.2.1` |
 | Publication order | library, registry confirmation, CLI |
-| Git tag | `v0.2.0` |
-| GitHub Release name | `pgdumpx 0.2.0` |
-| Release notes | `docs/release-notes/0.2.0.md` |
-| Changelog range | repository inception through the release commit |
+| Git tag | `v0.2.1` |
+| GitHub Release name | `pgdumpx 0.2.1` |
+| Release notes | `docs/release-notes/0.2.1.md` |
+| Changelog range | v0.2.0 through the 0.2.1 release commit |
 
-Both packages use the same version for the initial release train. The CLI retains a path dependency for workspace development and a matching `0.2.0` version requirement for published packages.
+Both packages use the same version for this patch release. The CLI retains a path dependency for workspace development and a matching `0.2.1` version requirement for published packages.
 
-For a future release, replace the version, tag, release-notes path, and changelog range consistently before executing these steps. The unreleased Zstandard security fix and Rust 1.87.0 MSRV are not yet published; prepare a new patch version of both packages before publishing.
+The 0.2.1 source prepares the Zstandard security update and Rust 1.87.0 MSRV. The commands below are a staged publication procedure, not a publication record. Run them only after the release-preparation PR is merged, all checks pass, and publication is explicitly approved. For subsequent releases, replace the version, tag, notes path, and changelog range consistently.
 
 ## Preconditions
 
@@ -73,19 +73,19 @@ Re-run the library dry-run immediately before upload:
 ```bash
 cargo publish --dry-run -p pgdumpx --locked
 cargo publish -p pgdumpx --locked
-cargo info pgdumpx@0.2.0
+cargo info pgdumpx@0.2.1
 ```
 
-If `cargo publish` times out while waiting for the index, do not retry the upload blindly. Run `cargo info pgdumpx@0.2.0` until the registry either confirms the version or clearly shows that it was not accepted.
+If `cargo publish` times out while waiting for the index, do not retry the upload blindly. Run `cargo info pgdumpx@0.2.1` until the registry either confirms the version or clearly shows that it was not accepted.
 
 ## Stage 2: publish the CLI
 
-Only continue after `cargo info pgdumpx@0.2.0` resolves the exact library version from crates.io:
+Only continue after `cargo info pgdumpx@0.2.1` resolves the exact library version from crates.io:
 
 ```bash
 cargo publish --dry-run -p pgdumpx-cli --locked
 cargo publish -p pgdumpx-cli --locked
-cargo info pgdumpx-cli@0.2.0
+cargo info pgdumpx-cli@0.2.1
 ```
 
 The pre-publication repository gate uses `cargo package --workspace --locked`, the complete CLI test suite, and `cargo install --path` because the published CLI dry-run cannot resolve its registry dependency until the library version exists in the crates.io index.
@@ -99,21 +99,21 @@ Verify that the working tree and release commit have not changed, then create an
 ```bash
 test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
 git status --porcelain
-git tag -a v0.2.0 -m "pgdumpx 0.2.0" "$RELEASE_SHA"
-git push origin v0.2.0
-gh release create v0.2.0 \
+git tag -a v0.2.1 -m "pgdumpx 0.2.1" "$RELEASE_SHA"
+git push origin v0.2.1
+gh release create v0.2.1 \
   --verify-tag \
-  --title "pgdumpx 0.2.0" \
-  --notes-file docs/release-notes/0.2.0.md
+  --title "pgdumpx 0.2.1" \
+  --notes-file docs/release-notes/0.2.1.md
 ```
 
 Verify the final state:
 
 ```bash
-git rev-list -n 1 v0.2.0
-gh release view v0.2.0
-cargo info pgdumpx@0.2.0
-cargo info pgdumpx-cli@0.2.0
+git rev-list -n 1 v0.2.1
+gh release view v0.2.1
+cargo info pgdumpx@0.2.1
+cargo info pgdumpx-cli@0.2.1
 ```
 
 The tag must resolve to `RELEASE_SHA`. Verify the `pgdumpx` library documentation on docs.rs after the registry accepts the package. The CLI package intentionally has no public Rust library target, so its primary usage documentation remains the repository README and CLI help.
